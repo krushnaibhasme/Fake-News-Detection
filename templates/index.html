@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Fake News Detector AI</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:
+            linear-gradient(
+            135deg,
+            #0f172a,
+            #111827,
+            #1e293b);
+
+            min-height:100vh;
+
+            overflow-x:hidden;
+
+            color:white;
+        }
+
+        /* FLOATING GLOW EFFECTS */
+
+        .glow1,
+        .glow2{
+
+            position:absolute;
+
+            border-radius:50%;
+
+            filter:blur(100px);
+
+            z-index:-1;
+        }
+
+        .glow1{
+
+            width:300px;
+            height:300px;
+
+            background:#3b82f6;
+
+            top:50px;
+            left:50px;
+        }
+
+        .glow2{
+
+            width:300px;
+            height:300px;
+
+            background:#ec4899;
+
+            bottom:50px;
+            right:50px;
+        }
+
+        .container{
+
+            width:90%;
+
+            max-width:1400px;
+
+            margin:auto;
+
+            padding:40px 0;
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:space-between;
+
+            gap:40px;
+
+            flex-wrap:wrap;
+        }
+
+        .left{
+
+            flex:1;
+        }
+
+        .left h1{
+
+            font-size:60px;
+
+            line-height:1.2;
+
+            margin-bottom:20px;
+        }
+
+        .left h1 span{
+
+            color:#38bdf8;
+        }
+
+        .left p{
+
+            font-size:18px;
+
+            color:#cbd5e1;
+
+            margin-bottom:30px;
+
+            line-height:1.7;
+        }
+
+        .badges{
+
+            display:flex;
+
+            gap:15px;
+
+            flex-wrap:wrap;
+        }
+
+        .badge{
+
+            background:rgba(255,255,255,0.08);
+
+            padding:12px 18px;
+
+            border-radius:50px;
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            font-size:15px;
+        }
+
+        .right{
+
+            flex:1;
+
+            text-align:center;
+        }
+
+        .right img{
+
+            width:100%;
+
+            max-width:500px;
+
+            animation:float 4s ease-in-out infinite;
+        }
+
+        @keyframes float{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-15px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+        /* MAIN CARD */
+
+        .main-card{
+
+            margin-top:50px;
+
+            background:rgba(255,255,255,0.07);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            border-radius:30px;
+
+            padding:35px;
+
+            backdrop-filter:blur(15px);
+
+            box-shadow:0px 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .main-card h2{
+
+            margin-bottom:20px;
+
+            font-size:32px;
+
+            display:flex;
+
+            align-items:center;
+
+            gap:10px;
+        }
+
+        textarea{
+
+            width:100%;
+
+            height:220px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:20px;
+
+            padding:20px;
+
+            font-size:17px;
+
+            background:#0f172a;
+
+            color:white;
+
+            resize:none;
+
+            border:2px solid transparent;
+
+            transition:0.3s;
+        }
+
+        textarea:focus{
+
+            border:2px solid #38bdf8;
+        }
+
+        textarea::placeholder{
+
+            color:#94a3b8;
+        }
+
+        .bottom-row{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            margin-top:15px;
+
+            flex-wrap:wrap;
+
+            gap:15px;
+        }
+
+        .word-counter{
+
+            color:#cbd5e1;
+        }
+
+        button{
+
+            background:
+            linear-gradient(
+            90deg,
+            #3b82f6,
+            #06b6d4);
+
+            border:none;
+
+            padding:15px 35px;
+
+            border-radius:15px;
+
+            color:white;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+            box-shadow:0px 5px 20px rgba(59,130,246,0.4);
+        }
+
+        button:hover{
+
+            transform:scale(1.05);
+        }
+
+        /* RESULT BOX */
+
+        .result-box{
+
+            margin-top:30px;
+
+            padding:30px;
+
+            border-radius:25px;
+
+            text-align:center;
+
+            animation:fade 0.8s ease;
+        }
+
+        .real{
+
+            background:
+            linear-gradient(
+            135deg,
+            rgba(34,197,94,0.2),
+            rgba(16,185,129,0.2));
+
+            border:2px solid #22c55e;
+        }
+
+        .fake{
+
+            background:
+            linear-gradient(
+            135deg,
+            rgba(239,68,68,0.2),
+            rgba(244,63,94,0.2));
+
+            border:2px solid #ef4444;
+        }
+
+        @keyframes fade{
+
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .result-box h1{
+
+            font-size:42px;
+
+            margin-bottom:20px;
+        }
+
+        /* CIRCULAR STATS */
+
+        .stats{
+
+            display:flex;
+
+            justify-content:center;
+
+            gap:30px;
+
+            flex-wrap:wrap;
+
+            margin-top:30px;
+        }
+
+        .circle-card{
+
+            width:180px;
+            height:180px;
+
+            border-radius:50%;
+
+            background:rgba(255,255,255,0.08);
+
+            border:5px solid #38bdf8;
+
+            display:flex;
+
+            flex-direction:column;
+
+            justify-content:center;
+
+            align-items:center;
+
+            transition:0.3s;
+        }
+
+        .circle-card:hover{
+
+            transform:translateY(-10px);
+        }
+
+        .circle-card h2{
+
+            font-size:38px;
+
+            color:#38bdf8;
+        }
+
+        .circle-card p{
+
+            color:#cbd5e1;
+        }
+
+        /* FEATURE SECTION */
+
+        .features{
+
+            margin-top:60px;
+        }
+
+        .features h2{
+
+            text-align:center;
+
+            margin-bottom:40px;
+
+            font-size:40px;
+        }
+
+        .feature-grid{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(250px,1fr));
+
+            gap:25px;
+        }
+
+        .feature-card{
+
+            background:rgba(255,255,255,0.06);
+
+            padding:30px;
+
+            border-radius:25px;
+
+            transition:0.3s;
+
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .feature-card:hover{
+
+            transform:translateY(-10px);
+
+            box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .feature-card i{
+
+            font-size:40px;
+
+            color:#38bdf8;
+
+            margin-bottom:20px;
+        }
+
+        .feature-card h3{
+
+            margin-bottom:15px;
+        }
+
+        .feature-card p{
+
+            color:#cbd5e1;
+
+            line-height:1.6;
+        }
+
+        /* HISTORY */
+
+        .history{
+
+            margin-top:60px;
+        }
+
+        .history h2{
+
+            margin-bottom:25px;
+        }
+
+        .history-item{
+
+            background:rgba(255,255,255,0.06);
+
+            padding:20px;
+
+            border-radius:18px;
+
+            margin-bottom:15px;
+
+            border-left:5px solid #38bdf8;
+        }
+
+        footer{
+
+            text-align:center;
+
+            margin-top:60px;
+
+            padding-bottom:30px;
+
+            color:#94a3b8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="glow1"></div>
+    <div class="glow2"></div>
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <div class="left">
+
+                <h1>
+
+                    Detect
+                    <span>Fake News</span>
+                
+
+                </h1>
+
+                <p>
+
+                    Advanced Fake News Detection System powered by
+                    Machine Learning, NLP, Random Forest and XGBoost.
+
+                </p>
+
+                <div class="badges">
+
+                    <div class="badge">
+                        <i class="fa-solid fa-brain"></i>
+                        AI Powered
+                    </div>
+
+                    <div class="badge">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Secure Detection
+                    </div>
+
+                    <div class="badge">
+                        <i class="fa-solid fa-bolt"></i>
+                        Real-Time Prediction
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="right">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/2784/2784487.png">
+
+            </div>
+
+        </div>
+
+        <!-- MAIN CARD -->
+
+        <div class="main-card">
+
+            <h2>
+
+                <i class="fa-solid fa-newspaper"></i>
+
+                Enter News Content
+
+            </h2>
+
+            <form action="/predict" method="POST">
+
+                <textarea
+                id="news"
+                name="news"
+                placeholder="Paste news article or headline here..."
+                onkeyup="countWords()"></textarea>
+
+                <div class="bottom-row">
+
+                    <div class="word-counter">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Words:
+                        <span id="wordCount">0</span>
+
+                    </div>
+
+                    <button type="submit"
+                    onclick="loading()">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        Check News
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% if prediction %}
+
+            <div class="result-box {% if prediction == 'Real News' %}real{% else %}fake{% endif %}">
+
+                <h1>{{ prediction }}</h1>
+
+                <h2>
+
+                    Confidence:
+                    {{ confidence }}%
+
+                </h2>
+
+                <br>
+
+                <h3>
+
+                    Category:
+                    {{ category }}
+
+                </h3>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="circle-card">
+
+                <h2>2</h2>
+
+                <p>ML Models</p>
+
+            </div>
+
+            <div class="circle-card">
+
+                <h2>96%</h2>
+
+                <p>Accuracy</p>
+
+            </div>
+
+            <div class="circle-card">
+
+                <h2>2</h2>
+
+                <p>Datasets</p>
+
+            </div>
+
+            <div class="circle-card">
+
+                <h2>NLP</h2>
+
+                <p>Processing</p>
+
+            </div>
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <div class="features">
+
+            <h2>
+
+                Amazing Features
+
+            </h2>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                    <h3>AI Detection</h3>
+
+                    <p>
+                        Uses Machine Learning and NLP algorithms
+                        for accurate fake news detection.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                    <h3>Confidence Score</h3>
+
+                    <p>
+                        Displays prediction confidence percentage
+                        for better reliability.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    <h3>Prediction History</h3>
+
+                    <p>
+                        Stores previously checked news articles
+                        for easy tracking.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <i class="fa-solid fa-language"></i>
+
+                    <h3>NLP Processing</h3>
+
+                    <p>
+                        TF-IDF vectorization and text preprocessing
+                        used for analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- HISTORY -->
+
+        <div class="history">
+
+            <h2>
+
+                <i class="fa-solid fa-clock"></i>
+
+                Previous Searches
+
+            </h2>
+
+            {% for item in history %}
+
+            <div class="history-item">
+
+                <b>{{ item.result }}</b>
+
+                <br><br>
+
+                {{ item.news }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <footer>
+
+            Developed using Flask, Machine Learning,
+            NLP, Random Forest & XGBoost
+
+        </footer>
+
+    </div>
+
+    <script>
+
+        function countWords(){
+
+            let text =
+            document.getElementById("news").value;
+
+            let words =
+            text.trim().split(/\s+/);
+
+            let count =
+            text.trim() === "" ? 0 : words.length;
+
+            document.getElementById("wordCount")
+            .innerText = count;
+        }
+
+        function loading(){
+
+            document.querySelector("button")
+            .innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
+        }
+
+    </script>
+
+</body>
+
+</html>
